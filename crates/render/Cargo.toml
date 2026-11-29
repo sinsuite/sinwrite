@@ -1,0 +1,22 @@
+[package]
+name = "sinwrite-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "SinWrite rasteriser: pages and thumbnails from the layout display list (vello_cpu), PNG/JPEG export"
+
+[lints]
+workspace = true
+
+[dependencies]
+sinwrite-geom = { workspace = true, features = ["image"] }
+sinwrite-doc = { workspace = true }
+sinwrite-fonts = { workspace = true }
+sinwrite-layout = { workspace = true }
+craft-metafile = { workspace = true }
+vello_cpu = { workspace = true }
+image = { workspace = true }
+log = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+vello_cpu = { workspace = true, features = ["multithreading"] }

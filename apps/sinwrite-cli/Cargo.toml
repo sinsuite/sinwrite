@@ -1,0 +1,30 @@
+[package]
+name = "sinwrite-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "SinWrite command line: convert, inspect, render, run commands, MCP server"
+
+[[bin]]
+name = "sinwrite-cli"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+sinwrite-doc = { workspace = true }
+sinwrite-engine = { workspace = true }
+sinwrite-render = { workspace = true }
+sinwrite-mcp = { workspace = true }
+sinwrite-zotero = { workspace = true }
+sinwrite-validate = { workspace = true }
+serde_json = { workspace = true }
+sys-locale = "0.3"
+
+[dev-dependencies]
+sinwrite-fonts = { workspace = true }
+sinwrite-geom = { workspace = true, features = ["image"] }
+image = { workspace = true }
+craft-zip = { workspace = true }
